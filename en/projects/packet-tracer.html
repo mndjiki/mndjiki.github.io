@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practising routing and switching | Michel Ndjiki Adong</title>
+<meta name="description" content="VLANs, OSPF, NAT, ACLs, HSRP and enterprise Wi-Fi in Packet Tracer.">
+<link rel="canonical" href="https://mndjiki.github.io/en/projects/packet-tracer.html">
+<link rel="alternate" hreflang="fr" href="https://mndjiki.github.io/projets/packet-tracer.html">
+<link rel="alternate" hreflang="en" href="https://mndjiki.github.io/en/projects/packet-tracer.html">
+<link rel="alternate" hreflang="x-default" href="https://mndjiki.github.io/projets/packet-tracer.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Practising routing and switching | Michel Ndjiki Adong">
+<meta property="og:description" content="VLANs, OSPF, NAT, ACLs, HSRP and enterprise Wi-Fi in Packet Tracer.">
+<meta property="og:image" content="https://mndjiki.github.io/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9e9ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0d">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><div class="bar-in glass">
+<a class="brand" href="../../en/index.html" aria-label="Home, Michel Ndjiki Adong">MNA</a>
+<nav class="nav" id="nav" aria-label="Main navigation"><a href="../../en/index.html#value">Value</a><a href="../../en/index.html#research">Research</a><a href="../../en/index.html#projects">Projects</a><a href="../../en/index.html#skills">Skills</a><a href="../../en/index.html#journey">Journey</a><a href="../../en/index.html#infos">Infos</a><a href="../../en/index.html#contact">Contact</a></nav>
+<div class="tools">
+<a class="tool" href="../../projets/packet-tracer.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+<button class="tool theme-toggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+<button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div>
+</div></div></header>
+<main id="main">
+<div class="wrap p-hero"><p class="kind">Computer networks</p><h1>Practising routing and switching</h1><p class="lead">VLANs, OSPF, NAT, ACLs, HSRP and enterprise Wi-Fi in Packet Tracer.</p>
+<dl class="facts glass"><div><dt>Context</dt><dd>Personal training</dd></div><div><dt>Period</dt><dd>Fall 2025</dd></div><div><dt>Tools and topics</dt><dd>Packet Tracer, OSPF, VLAN, ACL, NAT</dd></div></dl></div>
+<section id="idee">
+<div class="wrap reveal">
+<h2>Learning a network by building it</h2>
+<div class="prose block"><p>In the fall of 2025, I worked through a series of Cisco Networking Academy CCNA labs in Packet Tracer. Each activity starts from a topology and a precise goal: connect, segment, filter or add redundancy.</p></div>
+<div class="stats block"><div class="stat glass"><b>20+</b><span>hands-on labs</span></div><div class="stat glass"><b>5</b><span>topics, from cable to Wi-Fi</span></div></div>
+</div>
+</section>
+<section id="themes">
+<div class="wrap reveal">
+<h2>Five topics, from the simplest to the trickiest</h2>
+<div class="table glass block" tabindex="0"><table><thead><tr><th scope="col">Topic</th><th scope="col">Labs</th></tr></thead><tbody><tr><th scope="row">Addressing</th><td>IPv4 subnetting, VLSM, IPv6 addressing, ARP table</td></tr><tr><th scope="row">Switching</th><td>VLANs and trunking, inter-VLAN routing on a layer 3 switch, STP, EtherChannel</td></tr><tr><th scope="row">Routing</th><td>static and default routes over IPv4 and IPv6, single-area OSPFv2, DR/BDR election, default route propagation</td></tr><tr><th scope="row">Services and filtering</th><td>DHCPv4, static NAT, PAT, extended access lists, HSRP</td></tr><tr><th scope="row">Wireless</th><td>wired and Wi-Fi LAN, WPA2 Enterprise on a WLC controller</td></tr></tbody></table></div>
+</div>
+</section>
+<section id="exemple">
+<div class="wrap reveal">
+<h2>One example: linking two local networks</h2>
+<div class="table glass block" tabindex="0"><table><thead><tr><th scope="col">Device</th><th scope="col">Interface</th><th scope="col">Address</th></tr></thead><tbody><tr><th scope="row">R1</th><td>G0/0</td><td>192.168.10.1 /24</td></tr><tr><th scope="row">R1</th><td>G0/1</td><td>192.168.11.1 /24</td></tr><tr><th scope="row">R1</th><td>S0/0/0</td><td>209.165.200.225 /30</td></tr><tr><th scope="row">R2</th><td>S0/0/0</td><td>209.165.200.226 /30</td></tr><tr><th scope="row">R2</th><td>G0/0</td><td>10.1.1.1 /24</td></tr><tr><th scope="row">R2</th><td>G0/1</td><td>10.1.2.1 /24</td></tr></tbody></table></div>
+<p class="intro">Two routers, one serial link, four local networks: show the state, configure the interfaces, then verify.</p>
+<div class="note glass"><h3>To be precise</h3><p>This is training with the program’s official activities. The exercise files belong to Cisco and are not reproduced here.</p></div>
+</div>
+</section>
+<section><div class="wrap next"><a class="btn" href="../index.html#projects">All projects</a><a class="btn solid" href="siem-ai.html">Next: An AI-assisted SIEM for a small business with no security team</a></div></section>
+</main>
+<footer class="wrap foot"><span>© <span data-year>2026</span> Michel Ndjiki Adong</span><a href="https://github.com/mndjiki" rel="noopener">GitHub</a></footer>
+<script src="../../assets/js/main.js?v=8"></script>
+</body>
+</html>

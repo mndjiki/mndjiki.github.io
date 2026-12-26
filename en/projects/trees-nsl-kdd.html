@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recognizing an attack never seen before | Michel Ndjiki Adong</title>
+<meta name="description" content="Decision tree versus random forest, facing 17 unseen attack types.">
+<link rel="canonical" href="https://mndjiki.github.io/en/projects/trees-nsl-kdd.html">
+<link rel="alternate" hreflang="fr" href="https://mndjiki.github.io/projets/arbres-nsl-kdd.html">
+<link rel="alternate" hreflang="en" href="https://mndjiki.github.io/en/projects/trees-nsl-kdd.html">
+<link rel="alternate" hreflang="x-default" href="https://mndjiki.github.io/projets/arbres-nsl-kdd.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Recognizing an attack never seen before | Michel Ndjiki Adong">
+<meta property="og:description" content="Decision tree versus random forest, facing 17 unseen attack types.">
+<meta property="og:image" content="https://mndjiki.github.io/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9e9ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0d">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><div class="bar-in glass">
+<a class="brand" href="../../en/index.html" aria-label="Home, Michel Ndjiki Adong">MNA</a>
+<nav class="nav" id="nav" aria-label="Main navigation"><a href="../../en/index.html#value">Value</a><a href="../../en/index.html#research">Research</a><a href="../../en/index.html#projects">Projects</a><a href="../../en/index.html#skills">Skills</a><a href="../../en/index.html#journey">Journey</a><a href="../../en/index.html#infos">Infos</a><a href="../../en/index.html#contact">Contact</a></nav>
+<div class="tools">
+<a class="tool" href="../../projets/arbres-nsl-kdd.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+<button class="tool theme-toggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+<button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div>
+</div></div></header>
+<main id="main">
+<div class="wrap p-hero"><p class="kind">Artificial intelligence</p><h1>Recognizing an attack never seen before</h1><p class="lead">Decision tree versus random forest, facing 17 unseen attack types.</p>
+<dl class="facts glass"><div><dt>Context</dt><dd>Individual project, CYB6063, cybersecurity and AI</dd></div><div><dt>Period</dt><dd>November 2026</dd></div><div><dt>Tools and topics</dt><dd>Python, scikit-learn, NSL-KDD</dd></div></dl></div>
+<section id="question">
+<div class="wrap reveal">
+<h2>The exam has questions nobody has seen</h2>
+<div class="prose block"><p>NSL-KDD provides 125,973 connections to learn from and 22,544 to test on. The test includes 17 attack types missing from training, which makes it interesting, and close to reality.</p></div>
+<div class="stats block"><div class="stat glass"><b>29.2%</b><span>of test attacks are of an unseen type</span></div><div class="stat glass"><b>0.792</b><span>the tree’s F1, normal or attack</span></div><div class="stat glass"><b>0.539</b><span>the forest’s macro F1, five classes</span></div></div>
+</div>
+</section>
+<section id="resultats">
+<div class="wrap reveal">
+<h2>The forest is steadier, the tree sees the unknown better</h2>
+<figure class="bars glass"><figcaption>Attacks detected, known versus new</figcaption><div class="b top"><span>Tree, known</span><i style="--w:77%"><u></u></i><em>77.0%</em></div><div class="b top"><span>Forest, known</span><i style="--w:77%"><u></u></i><em>77.0%</em></div><div class="b"><span>Tree, new</span><i style="--w:44.1%"><u></u></i><em>44.1%</em></div><div class="b"><span>Forest, new</span><i style="--w:23.3%"><u></u></i><em>23.3%</em></div></figure>
+<div class="table glass block" tabindex="0"><table><thead><tr><th scope="col">Tuned model</th><th scope="col">Task</th><th scope="col" class="n">Accuracy</th><th scope="col" class="n">Recall</th><th scope="col" class="n">F1</th></tr></thead><tbody><tr><th scope="row">Decision tree</th><td>normal or attack</td><td class="n">0.798</td><td class="n">0.674</td><td class="n">0.792</td></tr><tr><th scope="row">Random forest</th><td>normal or attack</td><td class="n">0.768</td><td class="n">0.613</td><td class="n">0.751</td></tr><tr><th scope="row">Decision tree</th><td>five classes</td><td class="n">0.761</td><td class="n">0.515</td><td class="n">0.509</td></tr><tr><th scope="row">Random forest</th><td>five classes</td><td class="n">0.756</td><td class="n">0.514</td><td class="n">0.539</td></tr></tbody></table></div>
+<p class="intro">For five classes, recall and F1 are macro averages. Without tuning, the tree reaches 0.527.</p>
+</div>
+</section>
+<section id="lecon">
+<div class="wrap reveal">
+<h2>Three lessons learned</h2>
+<div class="grid block" style="--min:300px"><div class="card glass live"><h3>A good score can lie</h3><p>Cross-validation showed 0.998. It contained no new attacks, so it rewarded memory.</p></div><div class="card glass live"><h3>Accuracy hides failure</h3><p>It stays at 0.76 while two rare attack families are almost always taken for normal traffic.</p></div><div class="card glass live"><h3>The forest errs consistently</h3><p>It varies half as much as the tree between training runs, but labels as normal whatever it has never seen.</p></div></div>
+</div>
+</section>
+<section><div class="wrap next"><a class="btn" href="../index.html#projects">All projects</a><a class="btn solid" href="svm-nsl-kdd.html">Next: Finding the line between normal and suspicious</a></div></section>
+</main>
+<footer class="wrap foot"><span>© <span data-year>2026</span> Michel Ndjiki Adong</span><a href="https://github.com/mndjiki" rel="noopener">GitHub</a></footer>
+<script src="../../assets/js/main.js?v=8"></script>
+</body>
+</html>

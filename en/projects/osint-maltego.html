@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapping a domain with Maltego | Michel Ndjiki Adong</title>
+<meta name="description" content="From installation on Kali to the first graph, with no active testing.">
+<link rel="canonical" href="https://mndjiki.github.io/en/projects/osint-maltego.html">
+<link rel="alternate" hreflang="fr" href="https://mndjiki.github.io/projets/osint-maltego.html">
+<link rel="alternate" hreflang="en" href="https://mndjiki.github.io/en/projects/osint-maltego.html">
+<link rel="alternate" hreflang="x-default" href="https://mndjiki.github.io/projets/osint-maltego.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mapping a domain with Maltego | Michel Ndjiki Adong">
+<meta property="og:description" content="From installation on Kali to the first graph, with no active testing.">
+<meta property="og:image" content="https://mndjiki.github.io/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9e9ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0d">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><div class="bar-in glass">
+<a class="brand" href="../../en/index.html" aria-label="Home, Michel Ndjiki Adong">MNA</a>
+<nav class="nav" id="nav" aria-label="Main navigation"><a href="../../en/index.html#value">Value</a><a href="../../en/index.html#research">Research</a><a href="../../en/index.html#projects">Projects</a><a href="../../en/index.html#skills">Skills</a><a href="../../en/index.html#journey">Journey</a><a href="../../en/index.html#infos">Infos</a><a href="../../en/index.html#contact">Contact</a></nav>
+<div class="tools">
+<a class="tool" href="../../projets/osint-maltego.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+<button class="tool theme-toggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+<button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div>
+</div></div></header>
+<main id="main">
+<div class="wrap p-hero"><p class="kind">Cybersecurity</p><h1>Mapping a domain with Maltego</h1><p class="lead">From installation on Kali to the first graph, with no active testing.</p>
+<dl class="facts glass"><div><dt>Context</dt><dd>Team assignment, CYB6033, cyber threat intelligence</dd></div><div><dt>Period</dt><dd>October 2026</dd></div><div><dt>Tools and topics</dt><dd>Maltego, Kali Linux, DNS, OSINT</dd></div></dl></div>
+<section id="demarche">
+<div class="wrap reveal">
+<h2>Look, do not touch</h2>
+<div class="prose block"><p>Before protecting an organization, you need to know what it reveals about itself. This tutorial installs Maltego on Kali Linux, then builds a first graph from <code>gnu.org</code>, the public domain of a well-known project.</p><p>Only ordinary DNS queries were run, one at a time. Zone transfer and dictionary lookups were left out because they actively probe the servers.</p></div>
+<div class="stats block"><div class="stat glass"><b>3</b><span>name servers found</span></div><div class="stat glass"><b>2</b><span>addresses for ns1, over IPv4 and IPv6</span></div><div class="stat glass"><b>0</b><span>active tests, 0 credits used</span></div></div>
+</div>
+</section>
+<section id="graphe">
+<div class="wrap reveal">
+<h2>From domain name to addresses</h2>
+<figure class="shot glass"><img src="../../img/maltego-graphe.webp" alt="Maltego graph: gnu.org linked to three name servers, with ns1 linked to two IP addresses" width="1600" height="714" loading="lazy"><figcaption>The final graph in Maltego 4.13. Each link shows where the information came from.</figcaption></figure>
+<ol class="steps"><li class="glass"><b>Starting point</b><span>One “Domain” entity: gnu.org.</span></li><li class="glass"><b>Name servers</b><span>ns1, ns2 and ns4 appear in 1.6 s.</span></li><li class="glass"><b>IP addresses</b><span>ns1 resolves to two addresses in 0.7 s.</span></li></ol>
+</div>
+</section>
+<section id="lecture">
+<div class="wrap reveal">
+<h2>What the graph says, and what it does not</h2>
+<div class="grid block" style="--min:300px"><div class="card glass live"><h3>Visible redundancy</h3><p>Several name servers answer for the same domain, a common practice to stay reachable.</p></div><div class="card glass live"><h3>A traceable lead</h3><p>Domain, server, address: every link can be traced back and justified.</p></div><div class="card glass live"><h3>A clear limit</h3><p>Here Maltego says neither who hosts the address nor which services run there. Other sources are needed.</p></div></div>
+</div>
+</section>
+<section><div class="wrap next"><a class="btn" href="../index.html#projects">All projects</a><a class="btn solid" href="baratov-case.html">Next: The Baratov case, from phishing to sentencing</a></div></section>
+</main>
+<footer class="wrap foot"><span>© <span data-year>2026</span> Michel Ndjiki Adong</span><a href="https://github.com/mndjiki" rel="noopener">GitHub</a></footer>
+<script src="../../assets/js/main.js?v=8"></script>
+</body>
+</html>

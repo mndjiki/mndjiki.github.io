@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AI-assisted SIEM for a small business with no security team | Michel Ndjiki Adong</title>
+<meta name="description" content="Wazuh, Sysmon, auditd and Suricata brought together in an isolated lab, with a local AI that explains every serious alert.">
+<link rel="canonical" href="https://mndjiki.github.io/en/projects/siem-ai.html">
+<link rel="alternate" hreflang="fr" href="https://mndjiki.github.io/projets/siem-ia.html">
+<link rel="alternate" hreflang="en" href="https://mndjiki.github.io/en/projects/siem-ai.html">
+<link rel="alternate" hreflang="x-default" href="https://mndjiki.github.io/projets/siem-ia.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="An AI-assisted SIEM for a small business with no security team | Michel Ndjiki Adong">
+<meta property="og:description" content="Wazuh, Sysmon, auditd and Suricata brought together in an isolated lab, with a local AI that explains every serious alert.">
+<meta property="og:image" content="https://mndjiki.github.io/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9e9ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0d">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><div class="bar-in glass">
+<a class="brand" href="../../en/index.html" aria-label="Home, Michel Ndjiki Adong">MNA</a>
+<nav class="nav" id="nav" aria-label="Main navigation"><a href="../../en/index.html#value">Value</a><a href="../../en/index.html#research">Research</a><a href="../../en/index.html#projects">Projects</a><a href="../../en/index.html#skills">Skills</a><a href="../../en/index.html#journey">Journey</a><a href="../../en/index.html#infos">Infos</a><a href="../../en/index.html#contact">Contact</a></nav>
+<div class="tools">
+<a class="tool" href="../../projets/siem-ia.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+<button class="tool theme-toggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+<button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div>
+</div></div></header>
+<main id="main">
+<div class="wrap p-hero"><p class="kind">Cybersecurity</p><h1>An AI-assisted SIEM for a small business with no security team</h1><p class="lead">Wazuh, Sysmon, auditd and Suricata brought together in an isolated lab, with a local AI that explains every serious alert.</p>
+<dl class="facts glass"><div><dt>Context</dt><dd>Team project, CYB6033, cyber threat intelligence</dd></div><div><dt>Period</dt><dd>November and December 2026</dd></div><div><dt>Tools and topics</dt><dd>Wazuh, Suricata, Sysmon, auditd, Ollama, MCP</dd></div></dl></div>
+<section id="contexte">
+<div class="wrap reveal">
+<h2>Logs everywhere, nobody reading them</h2>
+<div class="prose block"><p>Nordalis Ingénierie is a fictional client: an 80-person company with two IT staff and no security team. Its engineering drawings are its main asset, and a break-in could go unnoticed.</p><p>Our team designed, built and then attacked a prototype to answer one question: can a small company see these attacks coming with free tools and an AI that never leaves the building?</p></div>
+<div class="stats block"><div class="stat glass"><b>5 of 6</b><span>attack scenarios passed, the sixth in part</span></div><div class="stat glass"><b>&lt; 2 min</b><span>mean time to detect, against a target of five</span></div><div class="stat glass"><b>≈ 2 s</b><span>from detecting an SSH brute force to blocking the address</span></div><div class="stat glass"><b>11</b><span>MITRE ATT&amp;CK techniques covered by the scenarios</span></div></div>
+</div>
+</section>
+<section id="architecture">
+<div class="wrap reveal">
+<h2>Three isolated machines, with the host playing “the Internet”</h2>
+<figure><div class="diagram glass" tabindex="0"><svg viewBox="0 0 900 380" role="img" aria-labelledby="archTitle" style="width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+            <title id="archTitle">Lab architecture: VM1 security platform, VM2 Windows workstation, VM3 internal server, connected on the 192.168.56.0/24 network; the host simulates the Internet.</title>
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="dg-blue-fill" d="M0,0 L10,5 L0,10 z"/></marker>
+              <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="dg-warm-fill" d="M0,0 L10,5 L0,10 z"/></marker>
+              <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity=".06"/></filter>
+            </defs>
+            <text x="450" y="34" class="dg-note" font-size="14" text-anchor="middle">Isolated network · 192.168.56.0/24</text>
+            <rect x="315" y="60" width="270" height="160" rx="18" class="dg-box" filter="url(#sh)"/>
+            <text x="340" y="94" class="dg-title" font-size="17" font-weight="600">VM1 · Platform</text>
+            <text x="340" y="122" class="dg-text" font-size="13.5">Wazuh 4.14</text>
+            <text x="340" y="145" class="dg-text" font-size="13.5">Suricata · ET Open rules</text>
+            <text x="340" y="168" class="dg-text" font-size="13.5">Ollama · local model</text>
+            <text x="340" y="191" class="dg-text" font-size="13.5">Read-only MCP · Open WebUI</text>
+            <rect x="40" y="250" width="250" height="100" rx="18" class="dg-box" filter="url(#sh)"/>
+            <text x="64" y="284" class="dg-title" font-size="17" font-weight="600">VM2 · Workstation</text>
+            <text x="64" y="310" class="dg-text" font-size="13.5">Windows 11 · Sysmon</text>
+            <text x="64" y="332" class="dg-text" font-size="13.5">Defender · Wazuh agent</text>
+            <rect x="610" y="250" width="250" height="100" rx="18" class="dg-box" filter="url(#sh)"/>
+            <text x="634" y="284" class="dg-title" font-size="17" font-weight="600">VM3 · Server</text>
+            <text x="634" y="310" class="dg-text" font-size="13.5">Apache · auditd</text>
+            <text x="634" y="332" class="dg-text" font-size="13.5">Fictitious drawings · Wazuh agent</text>
+            <rect x="660" y="60" width="200" height="80" rx="18" class="dg-host" stroke-dasharray="5 5"/>
+            <text x="684" y="94" class="dg-title" font-size="17" font-weight="600">Host</text>
+            <text x="684" y="118" class="dg-text" font-size="13.5">Simulated "Internet"</text>
+            <line x1="200" y1="248" x2="330" y2="214" class="dg-blue" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="700" y1="248" x2="570" y2="214" class="dg-blue" stroke-width="1.5" marker-end="url(#arr)"/>
+            <text x="450" y="248" class="dg-blue-fill" font-size="12.5" text-anchor="middle">agent logs</text>
+            <line x1="292" y1="300" x2="606" y2="300" class="dg-warm" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrO)"/>
+            <text x="450" y="290" class="dg-warm-fill" font-size="12.5" text-anchor="middle">attacks · HTTP and SSH</text>
+            <line x1="760" y1="248" x2="760" y2="144" class="dg-warm" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrO)"/>
+            <text x="772" y="200" class="dg-warm-fill" font-size="12.5">exfiltration</text>
+          </svg></div><figcaption style="margin-top:.9rem">Agents send their logs to VM1 while Suricata watches traffic on the isolated network.</figcaption></figure>
+<div class="grid block" style="--min:300px"><div class="card glass live"><h3>Wazuh</h3><p>Collection, correlation, file integrity monitoring and <code>firewall-drop</code> active response against brute force.</p></div><div class="card glass live"><h3>Sysmon and PowerShell</h3><p>Processes started on the Windows workstation, plus the real content of scripts through event 4104, even when encoded.</p></div><div class="card glass live"><h3>auditd</h3><p>Who read which drawings on the Linux server. This is the source that exposes mass copying.</p></div><div class="card glass live"><h3>Suricata</h3><p>Network detection with more than 53,000 Emerging Threats Open rules, fed into Wazuh.</p></div></div>
+</div>
+</section>
+<section id="resultats">
+<div class="wrap reveal">
+<h2>Before and after the correlation rules</h2>
+<p class="intro">Each scenario was first played without our rules, to know the starting point.</p>
+<div class="table glass block" tabindex="0"><table><thead><tr><th scope="col">Scenario</th><th scope="col">ATT&amp;CK</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">What fired</th></tr></thead><tbody><tr><th scope="row">Encoded PowerShell and EICAR test file</th><td>T1566.001, T1059.001</td><td>nothing</td><td>detected</td><td>level 15 plus a Defender alert</td></tr><tr><th scope="row">Persistence: scheduled task and Run key</th><td>T1053.005, T1547.001</td><td>partial</td><td>detected</td><td>two alerts, one at level 10</td></tr><tr><th scope="row">SSH brute force</th><td>T1110.001</td><td>nothing</td><td>detected, blocked</td><td>level 10 plus active response</td></tr><tr><th scope="row">Workstation reconnaissance</th><td>T1087.001, T1082</td><td>nothing</td><td>partial</td><td>command detected; the sequence alert could not be reproduced in the last campaign</td></tr><tr><th scope="row">Mass reading of drawings</th><td>T1005</td><td>nothing</td><td>detected</td><td>level 12, within a second of the last read</td></tr><tr><th scope="row">Simulated ransomware: 500 files renamed</th><td>T1486</td><td>nothing</td><td>detected</td><td>one critical alert per burst</td></tr></tbody></table></div>
+<div class="shots"><figure class="shot glass"><img src="../../img/wazuh-vue.webp" alt="Wazuh dashboard: 14,040 events, 175 alerts at level 12 or above" width="556" height="348" loading="lazy"><figcaption>Thirty days of lab activity in Wazuh: 14,040 events, 175 alerts at level 12 or above.</figcaption></figure><figure class="shot glass"><img src="../../img/wazuh-alertes.webp" alt="List of alerts at level 10 and above in Wazuh" width="556" height="348" loading="lazy"><figcaption>Alerts at level 10 and above, including the SSH brute force and the suspicious registry key.</figcaption></figure></div>
+</div>
+</section>
+<section id="ia">
+<div class="wrap reveal">
+<h2>The AI advises, the human decides</h2>
+<ol class="steps"><li class="glass"><b>Alert at level 10 or above</b><span>Wazuh spots a serious event.</span></li><li class="glass"><b>Local analysis</b><span>A script passes it to Llama 3.2 3B, running on site with Ollama.</span></li><li class="glass"><b>Usable summary</b><span>ATT&amp;CK technique, severity, recommended actions.</span></li><li class="glass"><b>Human decision</b><span>The MCP server is read-only: the AI cannot trigger anything.</span></li></ol>
+<div class="grid block" style="--min:380px"><div class="card glass live"><h3>The right technique every time</h3><p>Whenever an analysis completed, its ATT&amp;CK technique matched ours: 12 of 12, then 6 of 6 in the second campaign. However, many calls timed out under heavy load, since the model ran on a CPU with no graphics card.</p></div><div class="card glass live"><h3>A manipulation attempt that failed</h3><p>A booby-trapped web header told the AI to call the attack benign. It concluded the opposite: high severity, malicious scanning. It did not, however, flag the attempt itself.</p></div></div>
+</div>
+</section>
+<section id="defis">
+<div class="wrap reveal">
+<h2>What did not work the first time</h2>
+<div class="grid block" style="--min:300px"><div class="card glass live"><h3>Invisible reads</h3><p>auditd recorded 609 reads of the drawings, yet Wazuh raised no alert: another monitoring mode was holding the same channel. Switching it fixed everything.</p></div><div class="card glass live"><h3>One alert, 99 times over</h3><p>The fake ransomware flooded the AI. A five-minute quiet window brings each burst down to a single critical alert.</p></div><div class="card glass live"><h3>Not enough memory</h3><p>Loading the model made the system kill the Wazuh indexer. A swap file and protection for the indexer solved it.</p></div></div>
+</div>
+</section>
+<section id="limites">
+<div class="wrap reveal">
+<h2>The limits, stated plainly</h2>
+<ul class="plain"><li>The host lacked the memory to run all three machines at once, so tests were run in pairs.</li><li>The brute force was therefore tested from the Windows workstation to the platform, and sending the drawings outside was not replayed after the fixes.</li><li>The investigation time saved by the assistant was not measured.</li></ul>
+</div>
+</section>
+<section><div class="wrap next"><a class="btn" href="../index.html#projects">All projects</a><a class="btn solid" href="osint-maltego.html">Next: Mapping a domain with Maltego</a></div></section>
+</main>
+<footer class="wrap foot"><span>© <span data-year>2026</span> Michel Ndjiki Adong</span><a href="https://github.com/mndjiki" rel="noopener">GitHub</a></footer>
+<script src="../../assets/js/main.js?v=8"></script>
+</body>
+</html>

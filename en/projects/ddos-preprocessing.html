@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning 70 million DDoS flows | Michel Ndjiki Adong</title>
+<meta name="description" content="Count, sample, deduplicate and rebalance before learning.">
+<link rel="canonical" href="https://mndjiki.github.io/en/projects/ddos-preprocessing.html">
+<link rel="alternate" hreflang="fr" href="https://mndjiki.github.io/projets/pretraitement-ddos.html">
+<link rel="alternate" hreflang="en" href="https://mndjiki.github.io/en/projects/ddos-preprocessing.html">
+<link rel="alternate" hreflang="x-default" href="https://mndjiki.github.io/projets/pretraitement-ddos.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cleaning 70 million DDoS flows | Michel Ndjiki Adong">
+<meta property="og:description" content="Count, sample, deduplicate and rebalance before learning.">
+<meta property="og:image" content="https://mndjiki.github.io/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9e9ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0d">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><div class="bar-in glass">
+<a class="brand" href="../../en/index.html" aria-label="Home, Michel Ndjiki Adong">MNA</a>
+<nav class="nav" id="nav" aria-label="Main navigation"><a href="../../en/index.html#value">Value</a><a href="../../en/index.html#research">Research</a><a href="../../en/index.html#projects">Projects</a><a href="../../en/index.html#skills">Skills</a><a href="../../en/index.html#journey">Journey</a><a href="../../en/index.html#infos">Infos</a><a href="../../en/index.html#contact">Contact</a></nav>
+<div class="tools">
+<a class="tool" href="../../projets/pretraitement-ddos.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+<button class="tool theme-toggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+<button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div>
+</div></div></header>
+<main id="main">
+<div class="wrap p-hero"><p class="kind">Artificial intelligence</p><h1>Cleaning 70 million DDoS flows</h1><p class="lead">Count, sample, deduplicate and rebalance before learning.</p>
+<dl class="facts glass"><div><dt>Context</dt><dd>Individual project, CYB6063, cybersecurity and AI</dd></div><div><dt>Period</dt><dd>October and November 2026</dd></div><div><dt>Tools and topics</dt><dd>pandas, NumPy, SMOTE, CIC-DDoS2019</dd></div></dl></div>
+<section id="question">
+<div class="wrap reveal">
+<h2>29 GB of traffic, and one question: what can you trust?</h2>
+<div class="prose block"><p>CIC-DDoS2019 records two days of distributed denial-of-service attacks. Before training any model the data must be cleaned, or the model will learn its flaws instead of the attacks.</p></div>
+<div class="stats block"><div class="stat glass"><b>70.4 M</b><span>network flows in the full dataset</span></div><div class="stat glass"><b>63%</b><span>of the cleaned sample was just duplicates</span></div><div class="stat glass"><b>21</b><span>redundant features dropped</span></div><div class="stat glass"><b>14</b><span>classes, including 13 attack types</span></div></div>
+</div>
+</section>
+<section id="etapes">
+<div class="wrap reveal">
+<h2>From 70 million rows to a reliable set</h2>
+<div class="table glass block" tabindex="0"><table><thead><tr><th scope="col">Step</th><th scope="col" class="n">Rows left</th></tr></thead><tbody><tr><th scope="row">Full dataset, 18 files</th><td class="n">70,427,637</td></tr><tr><th scope="row">Sample: rare classes in full, 1% of the others</th><td class="n">817,777</td></tr><tr><th scope="row">Missing and infinite values removed</th><td class="n">794,794</td></tr><tr><th scope="row">Duplicates removed</th><td class="n">293,652</td></tr><tr><th scope="row">Of which training</th><td class="n">205,556</td></tr><tr><th scope="row">Of which test</th><td class="n">88,096</td></tr></tbody></table></div>
+<figure class="bars glass"><figcaption>Share of duplicates by traffic type</figcaption><div class="b top"><span>NetBIOS</span><i style="--w:98.2%"><u></u></i><em>98.2%</em></div><div class="b"><span>LDAP</span><i style="--w:93.6%"><u></u></i><em>93.6%</em></div><div class="b"><span>DNS</span><i style="--w:89.2%"><u></u></i><em>89.2%</em></div><div class="b"><span>Syn</span><i style="--w:82.7%"><u></u></i><em>82.7%</em></div><div class="b"><span>UDP</span><i style="--w:48.4%"><u></u></i><em>48.4%</em></div><div class="b"><span>Normal traffic</span><i style="--w:15.5%"><u></u></i><em>15.5%</em></div><div class="b"><span>NTP</span><i style="--w:4.4%"><u></u></i><em>4.4%</em></div></figure>
+</div>
+</section>
+<section id="choix">
+<div class="wrap reveal">
+<h2>The choices that matter</h2>
+<div class="grid block" style="--min:300px"><div class="card glass live"><h3>Drop the identifiers</h3><p>Addresses, ports and timestamps would let the model recognize the test bed rather than the attack.</p></div><div class="card glass live"><h3>Rebalance training only</h3><p>Dominant classes capped at 50,000 rows, rare ones raised to 2,000. The test set keeps its proportions.</p></div><div class="card glass live"><h3>Make it repeatable</h3><p>Fixed seeds, exact versions, saved pipeline: the notebook reruns from start to finish.</p></div></div>
+</div>
+</section>
+<section><div class="wrap next"><a class="btn" href="../index.html#projects">All projects</a><a class="btn solid" href="enterprise-network.html">Next: Running a company’s network</a></div></section>
+</main>
+<footer class="wrap foot"><span>© <span data-year>2026</span> Michel Ndjiki Adong</span><a href="https://github.com/mndjiki" rel="noopener">GitHub</a></footer>
+<script src="../../assets/js/main.js?v=8"></script>
+</body>
+</html>
