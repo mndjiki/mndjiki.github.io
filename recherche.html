@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil de recherche | Michel Ndjiki Adong</title>
+<meta name="description" content="Mes compétences de recherche, du prétraitement des données à la rédaction, chacune reliée au projet qui la montre.">
+<link rel="canonical" href="https://mndjiki.github.io/recherche.html">
+<link rel="alternate" hreflang="fr" href="https://mndjiki.github.io/recherche.html">
+<link rel="alternate" hreflang="en" href="https://mndjiki.github.io/en/research.html">
+<link rel="alternate" hreflang="x-default" href="https://mndjiki.github.io/recherche.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Profil de recherche | Michel Ndjiki Adong">
+<meta property="og:description" content="Mes compétences de recherche, du prétraitement des données à la rédaction, chacune reliée au projet qui la montre.">
+<meta property="og:image" content="https://mndjiki.github.io/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9e9ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap"><div class="bar-in glass">
+<a class="brand" href="index.html" aria-label="Accueil, Michel Ndjiki Adong">MNA</a>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="index.html#apport">Apport</a><a href="index.html#recherche">Recherche</a><a href="index.html#projets">Projets</a><a href="index.html#competences">Compétences</a><a href="index.html#parcours">Parcours</a><a href="index.html#infos">Infos</a><a href="index.html#contact">Contact</a></nav>
+<div class="tools">
+<a class="tool" href="en/research.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+<button class="tool theme-toggle" type="button" aria-label="Changer de thème"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+<button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div>
+</div></div></header>
+<main id="main">
+<div class="wrap p-hero"><p class="kind">Profil de recherche</p><h1>Préparer les données, tester, documenter</h1><p class="lead">Mes compétences de recherche, du prétraitement des données à la rédaction, chacune reliée au projet qui la montre.</p></div>
+<section id="donnees">
+<div class="wrap reveal">
+<h2>De la donnée brute au jeu fiable</h2>
+<p class="intro">C’est la partie la moins visible d’une étude, et celle dont dépend tout le reste.</p>
+<ol class="flow glass block"><li><b>70,4 M</b><strong>Réunir</strong><span>de flux réseau lus par morceaux, dans 29 Go de fichiers</span></li><li><b>63 %</b><strong>Nettoyer</strong><span>de doublons repérés et retirés de l’échantillon</span></li><li><b>−39 %</b><strong>Préparer</strong><span>de mémoire utilisée en choisissant mieux les types de données</span></li><li><b>5</b><strong>Évaluer</strong><span>graines aléatoires pour mesurer la stabilité des modèles</span></li><li><b>13</b><strong>Documenter</strong><span>références scientifiques dans le rapport d’équipe sur les ensembles</span></li></ol>
+<div class="table glass block" tabindex="0"><table><thead><tr><th scope="col">Étape</th><th scope="col">Ce que je fais</th><th scope="col">Exemple</th></tr></thead><tbody><tr><th scope="row">Chargement</th><td>Lecture par morceaux, stockage en Parquet, types allégés : 909,9 Mo ramenés à 556,2 Mo.</td><td><a href="projets/pretraitement-ddos.html">Flux DDoS</a></td></tr><tr><th scope="row">Contrôle de la qualité</th><td>Valeurs manquantes et infinies, doublons, colonnes constantes ou identiques, valeurs aberrantes par la méthode IQR.</td><td><a href="projets/pretraitement-ddos.html">Flux DDoS</a></td></tr><tr><th scope="row">Sélection de variables</th><td>Retrait des identifiants et des variables corrélées à plus de 0,95.</td><td><a href="projets/pretraitement-ddos.html">Flux DDoS</a></td></tr><tr><th scope="row">Transformation</th><td>Encodage, logarithme signé, mise à l’échelle robuste, toujours ajustée sur l’entraînement seul.</td><td><a href="projets/pretraitement-ddos.html">Flux DDoS</a>, <a href="projets/svm-nsl-kdd.html">SVM</a></td></tr><tr><th scope="row">Classes déséquilibrées</th><td>Échantillonnage stratifié, plafonnement des classes dominantes, SMOTE pour les plus rares.</td><td><a href="projets/pretraitement-ddos.html">Flux DDoS</a></td></tr></tbody></table></div>
+</div>
+</section>
+<section id="methode">
+<div class="wrap reveal">
+<h2>Poser une question, puis la tester loyalement</h2>
+<div class="grid block" style="--min:400px"><div class="card glass live"><h3>S’appuyer sur la littérature</h3><p>Remonter aux articles fondateurs, et lire aussi ceux qui critiquent les données utilisées. <a href="projets/ids-ensemble.html">Ensembles, en équipe</a>.</p></div><div class="card glass live"><h3>Fixer le protocole avant</h3><p>Mêmes données, mêmes seuils et mêmes métriques pour chaque méthode, et un jeu de test ouvert une seule fois. <a href="projets/ids-ensemble.html">Ensembles, en équipe</a>.</p></div><div class="card glass live"><h3>Partir d’une référence</h3><p>Mesurer un modèle simple, ou une situation sans intervention, avant de parler de progrès. <a href="projets/svm-nsl-kdd.html">SVM</a>, <a href="projets/siem-ia.html">SIEM, en équipe</a>.</p></div><div class="card glass live"><h3>Mesurer la variabilité</h3><p>Réentraîner avec cinq graines : l’écart-type du F1 passe de 0,018 pour l’arbre à 0,008 pour la forêt. <a href="projets/arbres-nsl-kdd.html">Arbres et forêts</a>.</p></div></div>
+</div>
+</section>
+<section id="rigueur">
+<div class="wrap reveal">
+<h2>Se méfier des trop beaux résultats</h2>
+<p class="intro">Trois fois, un bon score cachait un problème.</p>
+<div class="grid block" style="--min:300px"><div class="card glass live"><h3>Un score gonflé</h3><p>Un code d’exemple affichait environ 0,96. En cause : le test servait aussi à l’entraînement. <a href="projets/svm-nsl-kdd.html">SVM</a>.</p></div><div class="card glass live"><h3>Une validation trompeuse</h3><p>0,998 en validation croisée, 0,792 au test : les plis ne contenaient aucune attaque nouvelle. <a href="projets/arbres-nsl-kdd.html">Arbres et forêts</a>.</p></div><div class="card glass live"><h3>Un écart sans valeur</h3><p>L’avance d’une méthode tenait presque à un seul exemple. Le rapport dit qu’elle n’est pas significative. <a href="projets/ids-ensemble.html">Ensembles, en équipe</a>.</p></div></div>
+</div>
+</section>
+<section id="outils">
+<div class="wrap reveal">
+<h2>Outils et livrables</h2>
+<div class="table glass block" tabindex="0"><table><thead><tr><th scope="col">Besoin</th><th scope="col">Ce que j’utilise</th></tr></thead><tbody><tr><th scope="row">Traiter les données</th><td>Python, pandas, NumPy, Parquet</td></tr><tr><th scope="row">Modéliser</th><td>scikit-learn, PyTorch, GridSearchCV, SMOTE</td></tr><tr><th scope="row">Rendre rejouable</th><td>Notebooks Jupyter, graines fixées, versions notées, pipelines enregistrés puis relus pour vérifier que la sortie est identique</td></tr><tr><th scope="row">Communiquer</th><td>Figures, rapports structurés avec références, présentations</td></tr></tbody></table></div>
+<div class="note glass"><h3>Où j’en suis</h3><p>Ces travaux ont été menés dans le cadre de ma maîtrise en informatique à l’UQO, profil avec mémoire. Ce ne sont pas des publications scientifiques.</p></div>
+</div>
+</section>
+<section><div class="wrap next"><a class="btn" href="index.html#projets">Tous les projets</a><a class="btn solid" href="index.html#contact">Contact</a></div></section>
+</main>
+<footer class="wrap foot"><span>© <span data-year>2026</span> Michel Ndjiki Adong</span><a href="https://github.com/mndjiki" rel="noopener">GitHub</a></footer>
+<script src="assets/js/main.js?v=8"></script>
+</body>
+</html>
