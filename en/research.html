@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research profile | Michel Ndjiki Adong</title>
+<meta name="description" content="My research skills, from data preprocessing to writing, each linked to the project that shows it.">
+<link rel="canonical" href="https://mndjiki.github.io/en/research.html">
+<link rel="alternate" hreflang="fr" href="https://mndjiki.github.io/recherche.html">
+<link rel="alternate" hreflang="en" href="https://mndjiki.github.io/en/research.html">
+<link rel="alternate" hreflang="x-default" href="https://mndjiki.github.io/recherche.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research profile | Michel Ndjiki Adong">
+<meta property="og:description" content="My research skills, from data preprocessing to writing, each linked to the project that shows it.">
+<meta property="og:image" content="https://mndjiki.github.io/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9e9ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><div class="bar-in glass">
+<a class="brand" href="../en/index.html" aria-label="Home, Michel Ndjiki Adong">MNA</a>
+<nav class="nav" id="nav" aria-label="Main navigation"><a href="../en/index.html#value">Value</a><a href="../en/index.html#research">Research</a><a href="../en/index.html#projects">Projects</a><a href="../en/index.html#skills">Skills</a><a href="../en/index.html#journey">Journey</a><a href="../en/index.html#infos">Infos</a><a href="../en/index.html#contact">Contact</a></nav>
+<div class="tools">
+<a class="tool" href="../recherche.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+<button class="tool theme-toggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+<button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div>
+</div></div></header>
+<main id="main">
+<div class="wrap p-hero"><p class="kind">Research profile</p><h1>Prepare the data, test, document</h1><p class="lead">My research skills, from data preprocessing to writing, each linked to the project that shows it.</p></div>
+<section id="donnees">
+<div class="wrap reveal">
+<h2>From raw data to a reliable set</h2>
+<p class="intro">It is the least visible part of a study, and everything else depends on it.</p>
+<ol class="flow glass block"><li><b>70.4 M</b><strong>Gather</strong><span>network flows read in chunks, from 29 GB of files</span></li><li><b>63%</b><strong>Clean</strong><span>of the sample found to be duplicates and removed</span></li><li><b>−39%</b><strong>Prepare</strong><span>memory used, by choosing better data types</span></li><li><b>5</b><strong>Evaluate</strong><span>random seeds to measure how stable the models are</span></li><li><b>13</b><strong>Document</strong><span>scientific references in the team report on ensembles</span></li></ol>
+<div class="table glass block" tabindex="0"><table><thead><tr><th scope="col">Step</th><th scope="col">What I do</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">Loading</th><td>Chunked reading, Parquet storage, lighter types: 909.9 MB down to 556.2 MB.</td><td><a href="../en/projects/ddos-preprocessing.html">DDoS flows</a></td></tr><tr><th scope="row">Quality control</th><td>Missing and infinite values, duplicates, constant or identical columns, outliers with the IQR method.</td><td><a href="../en/projects/ddos-preprocessing.html">DDoS flows</a></td></tr><tr><th scope="row">Feature selection</th><td>Identifiers removed, along with features correlated above 0.95.</td><td><a href="../en/projects/ddos-preprocessing.html">DDoS flows</a></td></tr><tr><th scope="row">Transformation</th><td>Encoding, signed logarithm, robust scaling, always fitted on training data only.</td><td><a href="../en/projects/ddos-preprocessing.html">DDoS flows</a>, <a href="../en/projects/svm-nsl-kdd.html">SVM</a></td></tr><tr><th scope="row">Imbalanced classes</th><td>Stratified sampling, capped dominant classes, SMOTE for the rarest ones.</td><td><a href="../en/projects/ddos-preprocessing.html">DDoS flows</a></td></tr></tbody></table></div>
+</div>
+</section>
+<section id="methode">
+<div class="wrap reveal">
+<h2>Ask a question, then test it fairly</h2>
+<div class="grid block" style="--min:400px"><div class="card glass live"><h3>Build on the literature</h3><p>Go back to the founding papers, and also read those that criticize the data being used. <a href="../en/projects/ids-ensemble.html">Ensembles, team work</a>.</p></div><div class="card glass live"><h3>Set the protocol first</h3><p>Same data, same thresholds and same metrics for every method, and a test set opened only once. <a href="../en/projects/ids-ensemble.html">Ensembles, team work</a>.</p></div><div class="card glass live"><h3>Start from a baseline</h3><p>Measure a simple model, or a situation left untouched, before claiming progress. <a href="../en/projects/svm-nsl-kdd.html">SVM</a>, <a href="../en/projects/siem-ai.html">SIEM, team work</a>.</p></div><div class="card glass live"><h3>Measure variability</h3><p>Retrain with five seeds: the standard deviation of F1 goes from 0.018 for the tree to 0.008 for the forest. <a href="../en/projects/trees-nsl-kdd.html">Trees and forests</a>.</p></div></div>
+</div>
+</section>
+<section id="rigueur">
+<div class="wrap reveal">
+<h2>Distrust results that look too good</h2>
+<p class="intro">Three times, a good score was hiding a problem.</p>
+<div class="grid block" style="--min:300px"><div class="card glass live"><h3>An inflated score</h3><p>Sample code showed about 0.96. The cause: the test set was also used for training. <a href="../en/projects/svm-nsl-kdd.html">SVM</a>.</p></div><div class="card glass live"><h3>A misleading validation</h3><p>0.998 in cross-validation, 0.792 on the test set: the folds held no new attacks. <a href="../en/projects/trees-nsl-kdd.html">Trees and forests</a>.</p></div><div class="card glass live"><h3>A gap that means nothing</h3><p>One method’s lead rested almost entirely on a single example. The report says it is not significant. <a href="../en/projects/ids-ensemble.html">Ensembles, team work</a>.</p></div></div>
+</div>
+</section>
+<section id="outils">
+<div class="wrap reveal">
+<h2>Tools and deliverables</h2>
+<div class="table glass block" tabindex="0"><table><thead><tr><th scope="col">Need</th><th scope="col">What I use</th></tr></thead><tbody><tr><th scope="row">Process data</th><td>Python, pandas, NumPy, Parquet</td></tr><tr><th scope="row">Model</th><td>scikit-learn, PyTorch, GridSearchCV, SMOTE</td></tr><tr><th scope="row">Make it repeatable</th><td>Jupyter notebooks, fixed seeds, recorded versions, pipelines saved then reloaded to check the output is identical</td></tr><tr><th scope="row">Communicate</th><td>Figures, structured reports with references, presentations</td></tr></tbody></table></div>
+<div class="note glass"><h3>Where I stand</h3><p>This work was done as part of my master’s in computer science at UQO, thesis track. These are not scientific publications.</p></div>
+</div>
+</section>
+<section><div class="wrap next"><a class="btn" href="index.html#projects">All projects</a><a class="btn solid" href="index.html#contact">Contact</a></div></section>
+</main>
+<footer class="wrap foot"><span>© <span data-year>2026</span> Michel Ndjiki Adong</span><a href="https://github.com/mndjiki" rel="noopener">GitHub</a></footer>
+<script src="../assets/js/main.js?v=8"></script>
+</body>
+</html>
