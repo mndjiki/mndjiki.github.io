@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trois modèles valent mieux qu'un pour détecter une intrusion | Michel Ndjiki Adong</title>
+<meta name="description" content="K-Means, forêt aléatoire et CNN-LSTM combinés de quatre façons sur l&#x27;intégralité de CICIDS2017.">
+<link rel="canonical" href="https://mndjiki.github.io/projets/ids-ensemble.html">
+<link rel="alternate" hreflang="fr" href="https://mndjiki.github.io/projets/ids-ensemble.html">
+<link rel="alternate" hreflang="en" href="https://mndjiki.github.io/en/projects/ids-ensemble.html">
+<link rel="alternate" hreflang="x-default" href="https://mndjiki.github.io/projets/ids-ensemble.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trois modèles valent mieux qu&#x27;un pour détecter une intrusion | Michel Ndjiki Adong">
+<meta property="og:description" content="K-Means, forêt aléatoire et CNN-LSTM combinés de quatre façons sur l&#x27;intégralité de CICIDS2017.">
+<meta property="og:image" content="https://mndjiki.github.io/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9e9ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap"><div class="bar-in glass">
+<a class="brand" href="../index.html" aria-label="Accueil, Michel Ndjiki Adong">MNA</a>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="../index.html#apport">Apport</a><a href="../index.html#recherche">Recherche</a><a href="../index.html#projets">Projets</a><a href="../index.html#competences">Compétences</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#infos">Infos</a><a href="../index.html#contact">Contact</a></nav>
+<div class="tools">
+<a class="tool" href="../en/projects/ids-ensemble.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+<button class="tool theme-toggle" type="button" aria-label="Changer de thème"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+<button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div>
+</div></div></header>
+<main id="main">
+<div class="wrap p-hero"><p class="kind">Intelligence artificielle</p><h1>Trois modèles valent mieux qu’un pour détecter une intrusion</h1><p class="lead">K-Means, forêt aléatoire et CNN-LSTM combinés de quatre façons sur l’intégralité de CICIDS2017.</p>
+<dl class="facts glass"><div><dt>Cadre</dt><dd>Équipe de 5, CYB6063, cybersécurité et IA</dd></div><div><dt>Période</dt><dd>Novembre et décembre 2026</dd></div><div><dt>Outils et notions</dt><dd>Python, PyTorch, scikit-learn, CICIDS2017</dd></div></dl></div>
+<section id="question">
+<div class="wrap reveal">
+<h2>Un modèle seul rate toujours quelque chose</h2>
+<div class="prose block"><p>Nous avons combiné trois familles de modèles : K-Means, qui n’apprend que le trafic normal, une forêt aléatoire, qui apprend les attaques connues, et un réseau profond CNN-LSTM. Quatre façons de les réunir ont été comparées selon le même protocole.</p></div>
+<div class="stats block"><div class="stat glass"><b>2 830 743</b><span>flux réseau traités, sans échantillonnage</span></div><div class="stat glass"><b>9</b><span>classes : trafic normal et huit familles d’attaques</span></div><div class="stat glass"><b>91</b><span>attaques manquées sur 63 751 avec la méthode retenue</span></div><div class="stat glass"><b>0,899</b><span>F1 macro, le meilleur des quatre ensembles</span></div></div>
+</div>
+</section>
+<section id="methode">
+<div class="wrap reveal">
+<h2>Une préparation sans raccourci</h2>
+<ol class="steps"><li class="glass"><b>Nettoyer</b><span>329 896 doublons retirés : un même flux ne doit pas servir à apprendre puis à tester.</span></li><li class="glass"><b>Séparer</b><span>70 % pour apprendre, 15 % pour régler, 15 % pour juger une seule fois.</span></li><li class="glass"><b>Combiner</b><span>Cascade, vote pondéré, stacking et boosting.</span></li><li class="glass"><b>Comparer</b><span>Mêmes données, mêmes seuils, mêmes métriques pour tous.</span></li></ol>
+</div>
+</section>
+<section id="resultats">
+<div class="wrap reveal">
+<h2>Le boosting manque le moins d’attaques</h2>
+<figure class="bars glass"><figcaption>Attaques manquées, sur 63 751 (moins, c’est mieux)</figcaption><div class="b"><span>Forêt et K-Means</span><i style="--w:100%"><u></u></i><em>112</em></div><div class="b"><span>Cascade</span><i style="--w:100%"><u></u></i><em>112</em></div><div class="b"><span>Vote pondéré</span><i style="--w:100%"><u></u></i><em>112</em></div><div class="b"><span>Stacking</span><i style="--w:89%"><u></u></i><em>100</em></div><div class="b top"><span>Boosting</span><i style="--w:81%"><u></u></i><em>91</em></div></figure>
+<div class="table glass block" tabindex="0"><table><thead><tr><th scope="col">Méthode</th><th scope="col" class="n">Fausses alertes</th><th scope="col" class="n">Attaques manquées</th><th scope="col" class="n">F1 macro, 9 classes</th></tr></thead><tbody><tr><th scope="row">Forêt et K-Means</th><td class="n">108</td><td class="n">112</td><td class="n">0,883</td></tr><tr><th scope="row">Cascade</th><td class="n">108</td><td class="n">112</td><td class="n">0,878</td></tr><tr><th scope="row">Vote pondéré</th><td class="n">114</td><td class="n">112</td><td class="n">0,883</td></tr><tr><th scope="row">Stacking</th><td class="n">125</td><td class="n">100</td><td class="n">0,888</td></tr><tr><th scope="row">Boosting</th><td class="n">144</td><td class="n">91</td><td class="n">0,899</td></tr></tbody></table></div>
+</div>
+</section>
+<section id="lecon">
+<div class="wrap reveal">
+<h2>Ce que les chiffres cachent</h2>
+<div class="grid block" style="--min:300px"><div class="card glass live"><h3>Un écart fragile</h3><p>L’avance du boosting en F1 macro tient presque à un seul flux d’une classe très rare. Elle n’est pas statistiquement solide, et nous l’avons écrit.</p></div><div class="card glass live"><h3>Un modèle faible, mais utile</h3><p>K-Means seul ne voit que 58 % des attaques. Ses distances, ajoutées à la forêt aléatoire, réduisent pourtant ses erreurs de 17 %.</p></div><div class="card glass live"><h3>Le profond ne gagne pas toujours</h3><p>Seul, le CNN-LSTM produit 4 077 fausses alertes. Il devient utile quand il corrige les erreurs de la forêt.</p></div></div>
+<div class="note glass"><h3>À garder en tête</h3><p>Ces résultats viennent d’un seul jeu de données public, enregistré en 2017 sur un banc d’essai. Sur un vrai réseau, ils seraient vraisemblablement plus faibles.</p></div>
+</div>
+</section>
+<section><div class="wrap next"><a class="btn" href="../index.html#projets">Tous les projets</a><a class="btn solid" href="arbres-nsl-kdd.html">Suivant : Reconnaître une attaque jamais vue</a></div></section>
+</main>
+<footer class="wrap foot"><span>© <span data-year>2026</span> Michel Ndjiki Adong</span><a href="https://github.com/mndjiki" rel="noopener">GitHub</a></footer>
+<script src="../assets/js/main.js?v=8"></script>
+</body>
+</html>

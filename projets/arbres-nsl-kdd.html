@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconnaître une attaque jamais vue | Michel Ndjiki Adong</title>
+<meta name="description" content="Arbre de décision contre forêt aléatoire, face à 17 types d&#x27;attaques inédits.">
+<link rel="canonical" href="https://mndjiki.github.io/projets/arbres-nsl-kdd.html">
+<link rel="alternate" hreflang="fr" href="https://mndjiki.github.io/projets/arbres-nsl-kdd.html">
+<link rel="alternate" hreflang="en" href="https://mndjiki.github.io/en/projects/trees-nsl-kdd.html">
+<link rel="alternate" hreflang="x-default" href="https://mndjiki.github.io/projets/arbres-nsl-kdd.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reconnaître une attaque jamais vue | Michel Ndjiki Adong">
+<meta property="og:description" content="Arbre de décision contre forêt aléatoire, face à 17 types d&#x27;attaques inédits.">
+<meta property="og:image" content="https://mndjiki.github.io/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9e9ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap"><div class="bar-in glass">
+<a class="brand" href="../index.html" aria-label="Accueil, Michel Ndjiki Adong">MNA</a>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="../index.html#apport">Apport</a><a href="../index.html#recherche">Recherche</a><a href="../index.html#projets">Projets</a><a href="../index.html#competences">Compétences</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#infos">Infos</a><a href="../index.html#contact">Contact</a></nav>
+<div class="tools">
+<a class="tool" href="../en/projects/trees-nsl-kdd.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+<button class="tool theme-toggle" type="button" aria-label="Changer de thème"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+<button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div>
+</div></div></header>
+<main id="main">
+<div class="wrap p-hero"><p class="kind">Intelligence artificielle</p><h1>Reconnaître une attaque jamais vue</h1><p class="lead">Arbre de décision contre forêt aléatoire, face à 17 types d’attaques inédits.</p>
+<dl class="facts glass"><div><dt>Cadre</dt><dd>Projet individuel, CYB6063, cybersécurité et IA</dd></div><div><dt>Période</dt><dd>Novembre 2026</dd></div><div><dt>Outils et notions</dt><dd>Python, scikit-learn, NSL-KDD</dd></div></dl></div>
+<section id="question">
+<div class="wrap reveal">
+<h2>L’examen contient des questions jamais vues</h2>
+<div class="prose block"><p>NSL-KDD fournit 125 973 connexions pour apprendre et 22 544 pour tester. Le test contient 17 types d’attaques absents de l’apprentissage : c’est ce qui le rend intéressant, et proche de la réalité.</p></div>
+<div class="stats block"><div class="stat glass"><b>29,2 %</b><span>des attaques du test sont d’un type inédit</span></div><div class="stat glass"><b>0,792</b><span>F1 de l’arbre, normal ou attaque</span></div><div class="stat glass"><b>0,539</b><span>F1 macro de la forêt, cinq classes</span></div></div>
+</div>
+</section>
+<section id="resultats">
+<div class="wrap reveal">
+<h2>La forêt est plus stable, l’arbre voit mieux l’inconnu</h2>
+<figure class="bars glass"><figcaption>Attaques détectées selon qu’elles sont connues ou nouvelles</figcaption><div class="b top"><span>Arbre, connues</span><i style="--w:77%"><u></u></i><em>77,0 %</em></div><div class="b top"><span>Forêt, connues</span><i style="--w:77%"><u></u></i><em>77,0 %</em></div><div class="b"><span>Arbre, nouvelles</span><i style="--w:44.1%"><u></u></i><em>44,1 %</em></div><div class="b"><span>Forêt, nouvelles</span><i style="--w:23.3%"><u></u></i><em>23,3 %</em></div></figure>
+<div class="table glass block" tabindex="0"><table><thead><tr><th scope="col">Modèle optimisé</th><th scope="col">Tâche</th><th scope="col" class="n">Accuracy</th><th scope="col" class="n">Rappel</th><th scope="col" class="n">F1</th></tr></thead><tbody><tr><th scope="row">Arbre de décision</th><td>normal ou attaque</td><td class="n">0,798</td><td class="n">0,674</td><td class="n">0,792</td></tr><tr><th scope="row">Forêt aléatoire</th><td>normal ou attaque</td><td class="n">0,768</td><td class="n">0,613</td><td class="n">0,751</td></tr><tr><th scope="row">Arbre de décision</th><td>cinq classes</td><td class="n">0,761</td><td class="n">0,515</td><td class="n">0,509</td></tr><tr><th scope="row">Forêt aléatoire</th><td>cinq classes</td><td class="n">0,756</td><td class="n">0,514</td><td class="n">0,539</td></tr></tbody></table></div>
+<p class="intro">Pour les cinq classes, rappel et F1 sont des moyennes macro. Sans réglage, l’arbre atteint 0,527.</p>
+</div>
+</section>
+<section id="lecon">
+<div class="wrap reveal">
+<h2>Trois leçons à retenir</h2>
+<div class="grid block" style="--min:300px"><div class="card glass live"><h3>Une bonne note peut mentir</h3><p>La validation croisée affichait 0,998. Elle ne contenait aucune attaque nouvelle : elle récompensait la mémoire.</p></div><div class="card glass live"><h3>L’accuracy masque l’échec</h3><p>Elle reste à 0,76 alors que deux familles d’attaques rares passent presque toujours pour du trafic normal.</p></div><div class="card glass live"><h3>La forêt se trompe avec constance</h3><p>Elle varie deux fois moins que l’arbre d’un entraînement à l’autre, mais classe « normal » ce qu’elle n’a jamais vu.</p></div></div>
+</div>
+</section>
+<section><div class="wrap next"><a class="btn" href="../index.html#projets">Tous les projets</a><a class="btn solid" href="svm-nsl-kdd.html">Suivant : Trouver la frontière entre normal et suspect</a></div></section>
+</main>
+<footer class="wrap foot"><span>© <span data-year>2026</span> Michel Ndjiki Adong</span><a href="https://github.com/mndjiki" rel="noopener">GitHub</a></footer>
+<script src="../assets/js/main.js?v=8"></script>
+</body>
+</html>

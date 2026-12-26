@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nettoyer 70 millions de flux DDoS | Michel Ndjiki Adong</title>
+<meta name="description" content="Compter, échantillonner, dédoublonner et rééquilibrer avant d&#x27;apprendre.">
+<link rel="canonical" href="https://mndjiki.github.io/projets/pretraitement-ddos.html">
+<link rel="alternate" hreflang="fr" href="https://mndjiki.github.io/projets/pretraitement-ddos.html">
+<link rel="alternate" hreflang="en" href="https://mndjiki.github.io/en/projects/ddos-preprocessing.html">
+<link rel="alternate" hreflang="x-default" href="https://mndjiki.github.io/projets/pretraitement-ddos.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nettoyer 70 millions de flux DDoS | Michel Ndjiki Adong">
+<meta property="og:description" content="Compter, échantillonner, dédoublonner et rééquilibrer avant d&#x27;apprendre.">
+<meta property="og:image" content="https://mndjiki.github.io/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9e9ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap"><div class="bar-in glass">
+<a class="brand" href="../index.html" aria-label="Accueil, Michel Ndjiki Adong">MNA</a>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="../index.html#apport">Apport</a><a href="../index.html#recherche">Recherche</a><a href="../index.html#projets">Projets</a><a href="../index.html#competences">Compétences</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#infos">Infos</a><a href="../index.html#contact">Contact</a></nav>
+<div class="tools">
+<a class="tool" href="../en/projects/ddos-preprocessing.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+<button class="tool theme-toggle" type="button" aria-label="Changer de thème"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+<button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div>
+</div></div></header>
+<main id="main">
+<div class="wrap p-hero"><p class="kind">Intelligence artificielle</p><h1>Nettoyer 70 millions de flux DDoS</h1><p class="lead">Compter, échantillonner, dédoublonner et rééquilibrer avant d’apprendre.</p>
+<dl class="facts glass"><div><dt>Cadre</dt><dd>Projet individuel, CYB6063, cybersécurité et IA</dd></div><div><dt>Période</dt><dd>Octobre et novembre 2026</dd></div><div><dt>Outils et notions</dt><dd>pandas, NumPy, SMOTE, CIC-DDoS2019</dd></div></dl></div>
+<section id="question">
+<div class="wrap reveal">
+<h2>29 Go de trafic, et une question : que peut-on croire ?</h2>
+<div class="prose block"><p>CIC-DDoS2019 enregistre deux journées d’attaques par déni de service distribué. Avant d’entraîner le moindre modèle, il faut nettoyer, sinon il apprendra les défauts des données au lieu des attaques.</p></div>
+<div class="stats block"><div class="stat glass"><b>70,4 M</b><span>flux réseau dans le jeu complet</span></div><div class="stat glass"><b>63 %</b><span>de l’échantillon nettoyé n’était que des doublons</span></div><div class="stat glass"><b>21</b><span>variables redondantes écartées</span></div><div class="stat glass"><b>14</b><span>classes, dont 13 types d’attaques</span></div></div>
+</div>
+</section>
+<section id="etapes">
+<div class="wrap reveal">
+<h2>De 70 millions de lignes à un jeu fiable</h2>
+<div class="table glass block" tabindex="0"><table><thead><tr><th scope="col">Étape</th><th scope="col" class="n">Lignes restantes</th></tr></thead><tbody><tr><th scope="row">Jeu complet, 18 fichiers</th><td class="n">70 427 637</td></tr><tr><th scope="row">Échantillon : classes rares entières, 1 % des autres</th><td class="n">817 777</td></tr><tr><th scope="row">Valeurs manquantes et infinies retirées</th><td class="n">794 794</td></tr><tr><th scope="row">Doublons retirés</th><td class="n">293 652</td></tr><tr><th scope="row">Dont entraînement</th><td class="n">205 556</td></tr><tr><th scope="row">Dont test</th><td class="n">88 096</td></tr></tbody></table></div>
+<figure class="bars glass"><figcaption>Part de doublons selon le type de trafic</figcaption><div class="b top"><span>NetBIOS</span><i style="--w:98.2%"><u></u></i><em>98,2 %</em></div><div class="b"><span>LDAP</span><i style="--w:93.6%"><u></u></i><em>93,6 %</em></div><div class="b"><span>DNS</span><i style="--w:89.2%"><u></u></i><em>89,2 %</em></div><div class="b"><span>Syn</span><i style="--w:82.7%"><u></u></i><em>82,7 %</em></div><div class="b"><span>UDP</span><i style="--w:48.4%"><u></u></i><em>48,4 %</em></div><div class="b"><span>Trafic normal</span><i style="--w:15.5%"><u></u></i><em>15,5 %</em></div><div class="b"><span>NTP</span><i style="--w:4.4%"><u></u></i><em>4,4 %</em></div></figure>
+</div>
+</section>
+<section id="choix">
+<div class="wrap reveal">
+<h2>Les choix qui comptent</h2>
+<div class="grid block" style="--min:300px"><div class="card glass live"><h3>Retirer les identifiants</h3><p>Adresses, ports et horodatages permettraient au modèle de reconnaître le banc d’essai plutôt que l’attaque.</p></div><div class="card glass live"><h3>Rééquilibrer à l’entraînement seulement</h3><p>Classes dominantes plafonnées à 50 000 lignes, classes rares portées à 2 000. Le test garde ses proportions.</p></div><div class="card glass live"><h3>Rendre tout rejouable</h3><p>Graines fixées, versions exactes, pipeline enregistré : le notebook se relance de bout en bout.</p></div></div>
+</div>
+</section>
+<section><div class="wrap next"><a class="btn" href="../index.html#projets">Tous les projets</a><a class="btn solid" href="reseau-entreprise.html">Suivant : Exploiter le réseau d’une entreprise</a></div></section>
+</main>
+<footer class="wrap foot"><span>© <span data-year>2026</span> Michel Ndjiki Adong</span><a href="https://github.com/mndjiki" rel="noopener">GitHub</a></footer>
+<script src="../assets/js/main.js?v=8"></script>
+</body>
+</html>

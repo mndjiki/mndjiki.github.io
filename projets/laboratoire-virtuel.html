@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un réseau isolé, prêt à être attaqué | Michel Ndjiki Adong</title>
+<meta name="description" content="Trois machines montées par script, réversibles et coupées d&#x27;Internet pendant les tests.">
+<link rel="canonical" href="https://mndjiki.github.io/projets/laboratoire-virtuel.html">
+<link rel="alternate" hreflang="fr" href="https://mndjiki.github.io/projets/laboratoire-virtuel.html">
+<link rel="alternate" hreflang="en" href="https://mndjiki.github.io/en/projects/virtual-lab.html">
+<link rel="alternate" hreflang="x-default" href="https://mndjiki.github.io/projets/laboratoire-virtuel.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Un réseau isolé, prêt à être attaqué | Michel Ndjiki Adong">
+<meta property="og:description" content="Trois machines montées par script, réversibles et coupées d&#x27;Internet pendant les tests.">
+<meta property="og:image" content="https://mndjiki.github.io/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9e9ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap"><div class="bar-in glass">
+<a class="brand" href="../index.html" aria-label="Accueil, Michel Ndjiki Adong">MNA</a>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="../index.html#apport">Apport</a><a href="../index.html#recherche">Recherche</a><a href="../index.html#projets">Projets</a><a href="../index.html#competences">Compétences</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#infos">Infos</a><a href="../index.html#contact">Contact</a></nav>
+<div class="tools">
+<a class="tool" href="../en/projects/virtual-lab.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+<button class="tool theme-toggle" type="button" aria-label="Changer de thème"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+<button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div>
+</div></div></header>
+<main id="main">
+<div class="wrap p-hero"><p class="kind">Réseaux informatiques</p><h1>Un réseau isolé, prêt à être attaqué</h1><p class="lead">Trois machines montées par script, réversibles et coupées d’Internet pendant les tests.</p>
+<dl class="facts glass"><div><dt>Cadre</dt><dd>Volet infrastructure du projet SIEM, en équipe</dd></div><div><dt>Période</dt><dd>Novembre et décembre 2026</dd></div><div><dt>Outils et notions</dt><dd>VirtualBox, PowerShell, Bash, Ubuntu, Windows 11</dd></div></dl></div>
+<section id="idee">
+<div class="wrap reveal">
+<h2>Attaquer sans risque demande d’abord un bon réseau</h2>
+<div class="prose block"><p>C’est le volet infrastructure du projet SIEM : un réseau fermé où l’on peut provoquer une attaque sans jamais toucher une machine extérieure, et que l’on peut remettre à zéro en quelques secondes.</p></div>
+<div class="stats block"><div class="stat glass"><b>3</b><span>machines virtuelles, Linux et Windows</span></div><div class="stat glass"><b>/24</b><span>un seul sous-réseau privé, sans route vers Internet pendant les tests</span></div><div class="stat glass"><b>15,4 Go</b><span>de mémoire sur l’hôte, la vraie contrainte du projet</span></div></div>
+</div>
+</section>
+<section id="reseau">
+<div class="wrap reveal">
+<h2>Qui parle à qui</h2>
+<div class="table glass block" tabindex="0"><table><thead><tr><th scope="col">Flux</th><th scope="col">Port</th><th scope="col">Rôle</th></tr></thead><tbody><tr><th scope="row">Agents vers Wazuh</th><td>1514, 1515/TCP</td><td>envoi des journaux et inscription</td></tr><tr><th scope="row">Navigateur vers Wazuh</th><td>443/TCP</td><td>tableau de bord</td></tr><tr><th scope="row">Serveur MCP vers Wazuh</th><td>55000/TCP</td><td>API, en lecture seule</td></tr><tr><th scope="row">Navigateur vers Open WebUI</th><td>3000/TCP</td><td>assistant d’IA, avec connexion</td></tr><tr><th scope="row">Poste vers serveur</th><td>80, 22/TCP</td><td>web et SSH</td></tr></tbody></table></div>
+<div class="grid block" style="--min:300px"><div class="card glass live"><h3>Isolé</h3><p>Réseau hôte uniquement. La carte qui donne accès aux mises à jour est débranchée pendant les tests.</p></div><div class="card glass live"><h3>Observé</h3><p>La carte de la sonde Suricata est en mode promiscuité pour voir le trafic des autres machines.</p></div><div class="card glass live"><h3>Réversible</h3><p>Un instantané avant chaque étape, un retour en arrière en cas de problème.</p></div></div>
+</div>
+</section>
+<section id="scripts">
+<div class="wrap reveal">
+<h2>Une machine neuve en une commande</h2>
+<ol class="steps"><li class="glass"><b>Créer</b><span>PowerShell et VBoxManage montent la VM et lancent une installation sans intervention.</span></li><li class="glass"><b>Raccorder</b><span>IP fixe, fuseau horaire, accès SSH par clé.</span></li><li class="glass"><b>Configurer</b><span>Des scripts Bash et PowerShell installent agents, sondes et données fictives.</span></li><li class="glass"><b>Protéger</b><span>Un garde-fou refuse de démarrer une VM si une autre tourne déjà pendant la construction.</span></li></ol>
+</div>
+</section>
+<section id="defis">
+<div class="wrap reveal">
+<h2>Les pannes qui apprennent</h2>
+<div class="grid block" style="--min:300px"><div class="card glass live"><h3>Une IP sur la mauvaise carte</h3><p>La carte NAT n’était pas dans la plage attendue, et l’adresse fixe s’est posée au mauvais endroit. Le script reconnaît maintenant la bonne carte à son adresse et à l’absence de passerelle.</p></div><div class="card glass live"><h3>Des gels de plusieurs minutes</h3><p>VirtualBox fonctionnait par-dessus Hyper-V. Il a fallu réduire les processeurs virtuels et allonger les délais de démarrage des services.</p></div><div class="card glass live"><h3>Windows 11 sans UEFI</h3><p>Le micrologiciel UEFI bloquait dans cette configuration. La machine démarre en BIOS avec un TPM 2.0, et l’écart est documenté.</p></div></div>
+</div>
+</section>
+<section><div class="wrap next"><a class="btn" href="../index.html#projets">Tous les projets</a><a class="btn solid" href="packet-tracer.html">Suivant : S’entraîner au routage et à la commutation</a></div></section>
+</main>
+<footer class="wrap foot"><span>© <span data-year>2026</span> Michel Ndjiki Adong</span><a href="https://github.com/mndjiki" rel="noopener">GitHub</a></footer>
+<script src="../assets/js/main.js?v=8"></script>
+</body>
+</html>

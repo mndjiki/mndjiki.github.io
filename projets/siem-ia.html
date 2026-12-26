@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un SIEM assisté par IA pour une PME sans équipe de sécurité | Michel Ndjiki Adong</title>
+<meta name="description" content="Wazuh, Sysmon, auditd et Suricata réunis dans un laboratoire isolé, avec une IA locale qui explique chaque alerte grave.">
+<link rel="canonical" href="https://mndjiki.github.io/projets/siem-ia.html">
+<link rel="alternate" hreflang="fr" href="https://mndjiki.github.io/projets/siem-ia.html">
+<link rel="alternate" hreflang="en" href="https://mndjiki.github.io/en/projects/siem-ai.html">
+<link rel="alternate" hreflang="x-default" href="https://mndjiki.github.io/projets/siem-ia.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Un SIEM assisté par IA pour une PME sans équipe de sécurité | Michel Ndjiki Adong">
+<meta property="og:description" content="Wazuh, Sysmon, auditd et Suricata réunis dans un laboratoire isolé, avec une IA locale qui explique chaque alerte grave.">
+<meta property="og:image" content="https://mndjiki.github.io/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9e9ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap"><div class="bar-in glass">
+<a class="brand" href="../index.html" aria-label="Accueil, Michel Ndjiki Adong">MNA</a>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="../index.html#apport">Apport</a><a href="../index.html#recherche">Recherche</a><a href="../index.html#projets">Projets</a><a href="../index.html#competences">Compétences</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#infos">Infos</a><a href="../index.html#contact">Contact</a></nav>
+<div class="tools">
+<a class="tool" href="../en/projects/siem-ai.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+<button class="tool theme-toggle" type="button" aria-label="Changer de thème"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+<button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div>
+</div></div></header>
+<main id="main">
+<div class="wrap p-hero"><p class="kind">Cybersécurité</p><h1>Un SIEM assisté par IA pour une PME sans équipe de sécurité</h1><p class="lead">Wazuh, Sysmon, auditd et Suricata réunis dans un laboratoire isolé, avec une IA locale qui explique chaque alerte grave.</p>
+<dl class="facts glass"><div><dt>Cadre</dt><dd>Projet d’équipe, CYB6033, renseignement sur les cybermenaces</dd></div><div><dt>Période</dt><dd>Novembre et décembre 2026</dd></div><div><dt>Outils et notions</dt><dd>Wazuh, Suricata, Sysmon, auditd, Ollama, MCP</dd></div></dl></div>
+<section id="contexte">
+<div class="wrap reveal">
+<h2>Des journaux partout, personne pour les lire</h2>
+<div class="prose block"><p>Nordalis Ingénierie est un client fictif : une PME de 80 employés, deux personnes en TI, aucune équipe de sécurité. Ses plans techniques sont sa principale richesse, et une intrusion pourrait passer inaperçue.</p><p>Notre équipe a conçu, construit puis attaqué un prototype pour répondre à une question : une petite entreprise peut-elle voir venir ces attaques avec des outils libres et une IA qui reste chez elle ?</p></div>
+<div class="stats block"><div class="stat glass"><b>5 sur 6</b><span>scénarios d’attaque réussis, le sixième en partie</span></div><div class="stat glass"><b>&lt; 2 min</b><span>temps moyen de détection, pour une cible de cinq</span></div><div class="stat glass"><b>≈ 2 s</b><span>entre la détection d’une force brute SSH et le blocage de l’adresse</span></div><div class="stat glass"><b>11</b><span>techniques MITRE ATT&amp;CK couvertes par les scénarios</span></div></div>
+</div>
+</section>
+<section id="architecture">
+<div class="wrap reveal">
+<h2>Trois machines isolées, et l’hôte qui joue « Internet »</h2>
+<figure><div class="diagram glass" tabindex="0"><svg viewBox="0 0 900 380" role="img" aria-labelledby="archTitle" style="width:100%;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+            <title id="archTitle">Architecture du laboratoire : VM1 plateforme de sécurité, VM2 poste Windows, VM3 serveur interne, reliées par le réseau 192.168.56.0/24 ; l’hôte simule Internet.</title>
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="dg-blue-fill" d="M0,0 L10,5 L0,10 z"/></marker>
+              <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="dg-warm-fill" d="M0,0 L10,5 L0,10 z"/></marker>
+              <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity=".06"/></filter>
+            </defs>
+            <!-- réseau -->
+            <text x="450" y="34" class="dg-note" font-size="14" text-anchor="middle">Réseau isolé · 192.168.56.0/24</text>
+            <!-- VM1 -->
+            <rect x="315" y="60" width="270" height="160" rx="18" class="dg-box" filter="url(#sh)"/>
+            <text x="340" y="94" class="dg-title" font-size="17" font-weight="600">VM1 · Plateforme</text>
+            <text x="340" y="122" class="dg-text" font-size="13.5">Wazuh 4.14</text>
+            <text x="340" y="145" class="dg-text" font-size="13.5">Suricata · règles ET Open</text>
+            <text x="340" y="168" class="dg-text" font-size="13.5">Ollama · modèle local</text>
+            <text x="340" y="191" class="dg-text" font-size="13.5">MCP en lecture · Open WebUI</text>
+            <!-- VM2 -->
+            <rect x="40" y="250" width="250" height="100" rx="18" class="dg-box" filter="url(#sh)"/>
+            <text x="64" y="284" class="dg-title" font-size="17" font-weight="600">VM2 · Poste</text>
+            <text x="64" y="310" class="dg-text" font-size="13.5">Windows 11 · Sysmon</text>
+            <text x="64" y="332" class="dg-text" font-size="13.5">Defender · agent Wazuh</text>
+            <!-- VM3 -->
+            <rect x="610" y="250" width="250" height="100" rx="18" class="dg-box" filter="url(#sh)"/>
+            <text x="634" y="284" class="dg-title" font-size="17" font-weight="600">VM3 · Serveur</text>
+            <text x="634" y="310" class="dg-text" font-size="13.5">Apache · auditd</text>
+            <text x="634" y="332" class="dg-text" font-size="13.5">Plans fictifs · agent Wazuh</text>
+            <!-- Hôte -->
+            <rect x="660" y="60" width="200" height="80" rx="18" class="dg-host" stroke-dasharray="5 5"/>
+            <text x="684" y="94" class="dg-title" font-size="17" font-weight="600">Hôte</text>
+            <text x="684" y="118" class="dg-text" font-size="13.5">« Internet » simulé</text>
+            <!-- flux : journaux vers VM1 -->
+            <line x1="200" y1="248" x2="330" y2="214" class="dg-blue" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="700" y1="248" x2="570" y2="214" class="dg-blue" stroke-width="1.5" marker-end="url(#arr)"/>
+            <text x="450" y="248" class="dg-blue-fill" font-size="12.5" text-anchor="middle">journaux des agents</text>
+            <!-- flux : attaques et exfiltration -->
+            <line x1="292" y1="300" x2="606" y2="300" class="dg-warm" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrO)"/>
+            <text x="450" y="290" class="dg-warm-fill" font-size="12.5" text-anchor="middle">attaques · HTTP et SSH</text>
+            <line x1="760" y1="248" x2="760" y2="144" class="dg-warm" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrO)"/>
+            <text x="772" y="200" class="dg-warm-fill" font-size="12.5">exfiltration</text>
+          </svg></div><figcaption style="margin-top:.9rem">Les agents envoient leurs journaux à VM1, Suricata observe le trafic du réseau isolé.</figcaption></figure>
+<div class="grid block" style="--min:300px"><div class="card glass live"><h3>Wazuh</h3><p>Collecte, corrélation, intégrité des fichiers et réponse active <code>firewall-drop</code> contre la force brute.</p></div><div class="card glass live"><h3>Sysmon et PowerShell</h3><p>Processus lancés sur le poste Windows, et contenu réel des scripts grâce au journal 4104, même encodés.</p></div><div class="card glass live"><h3>auditd</h3><p>Qui a lu quels plans sur le serveur Linux. C’est la source qui révèle une copie massive.</p></div><div class="card glass live"><h3>Suricata</h3><p>Détection réseau avec plus de 53 000 règles Emerging Threats Open, relues par Wazuh.</p></div></div>
+</div>
+</section>
+<section id="resultats">
+<div class="wrap reveal">
+<h2>Avant et après les règles de corrélation</h2>
+<p class="intro">Chaque scénario a été joué une première fois sans nos règles, pour savoir d’où l’on partait.</p>
+<div class="table glass block" tabindex="0"><table><thead><tr><th scope="col">Scénario</th><th scope="col">ATT&amp;CK</th><th scope="col">Avant</th><th scope="col">Après</th><th scope="col">Ce qui a sonné</th></tr></thead><tbody><tr><th scope="row">PowerShell encodé et fichier de test EICAR</th><td>T1566.001, T1059.001</td><td>rien</td><td>détecté</td><td>niveau 15 et alerte Defender</td></tr><tr><th scope="row">Persistance : tâche planifiée et clé Run</th><td>T1053.005, T1547.001</td><td>partiel</td><td>détecté</td><td>deux alertes, dont une de niveau 10</td></tr><tr><th scope="row">Force brute SSH</th><td>T1110.001</td><td>rien</td><td>détecté, bloqué</td><td>niveau 10 et réponse active</td></tr><tr><th scope="row">Reconnaissance du poste</th><td>T1087.001, T1082</td><td>rien</td><td>partiel</td><td>commande détectée ; l’alerte de séquence n’a pas pu être reproduite à la dernière campagne</td></tr><tr><th scope="row">Lecture massive des plans</th><td>T1005</td><td>rien</td><td>détecté</td><td>niveau 12, dans la seconde de la dernière lecture</td></tr><tr><th scope="row">Rançongiciel simulé : 500 fichiers renommés</th><td>T1486</td><td>rien</td><td>détecté</td><td>une alerte critique par salve</td></tr></tbody></table></div>
+<div class="shots"><figure class="shot glass"><img src="../img/wazuh-vue.webp" alt="Tableau de bord Wazuh : 14 040 événements, 175 alertes de niveau 12 ou plus" width="556" height="348" loading="lazy"><figcaption>Trente jours de laboratoire dans Wazuh : 14 040 événements, 175 alertes de niveau 12 ou plus.</figcaption></figure><figure class="shot glass"><img src="../img/wazuh-alertes.webp" alt="Liste des alertes de niveau 10 et plus dans Wazuh" width="556" height="348" loading="lazy"><figcaption>Les alertes de niveau 10 et plus, avec la force brute SSH et la clé de registre suspecte.</figcaption></figure></div>
+</div>
+</section>
+<section id="ia">
+<div class="wrap reveal">
+<h2>L’IA conseille, l’humain décide</h2>
+<ol class="steps"><li class="glass"><b>Alerte de niveau 10 ou plus</b><span>Wazuh repère un événement grave.</span></li><li class="glass"><b>Analyse locale</b><span>Un script la transmet à Llama 3.2 3B, exécuté sur place avec Ollama.</span></li><li class="glass"><b>Résumé exploitable</b><span>Technique ATT&amp;CK, gravité, actions recommandées.</span></li><li class="glass"><b>Décision humaine</b><span>Le serveur MCP est en lecture seule : l’IA ne peut rien déclencher.</span></li></ol>
+<div class="grid block" style="--min:380px"><div class="card glass live"><h3>Une technique juste à chaque fois</h3><p>Sur les analyses abouties, la technique ATT&amp;CK proposée correspondait toujours à notre analyse : 12 sur 12, puis 6 sur 6 à la seconde campagne. En revanche, beaucoup d’appels ont expiré sous forte charge : le modèle tournait sur processeur, sans carte graphique.</p></div><div class="card glass live"><h3>Une tentative de manipulation déjouée</h3><p>Un en-tête web piégé demandait à l’IA de déclarer l’attaque bénigne. Elle a conclu l’inverse : gravité élevée, balayage malveillant. Elle n’a toutefois pas signalé la tentative elle-même.</p></div></div>
+</div>
+</section>
+<section id="defis">
+<div class="wrap reveal">
+<h2>Ce qui n’a pas marché du premier coup</h2>
+<div class="grid block" style="--min:300px"><div class="card glass live"><h3>Des lectures invisibles</h3><p>auditd enregistrait 609 lectures de plans, mais Wazuh n’en faisait aucune alerte : un autre mode de surveillance occupait le même canal. Le changer a tout débloqué.</p></div><div class="card glass live"><h3>Une alerte répétée 99 fois</h3><p>Le faux rançongiciel saturait l’IA. Une fenêtre de silence de cinq minutes ramène chaque salve à une seule alerte critique.</p></div><div class="card glass live"><h3>Une mémoire trop courte</h3><p>Au chargement du modèle, le système arrêtait l’indexeur de Wazuh. Un fichier d’échange et une protection de l’indexeur ont réglé le problème.</p></div></div>
+</div>
+</section>
+<section id="limites">
+<div class="wrap reveal">
+<h2>Les limites, dites clairement</h2>
+<ul class="plain"><li>L’hôte n’avait pas assez de mémoire pour les trois machines à la fois : les essais ont été joués par paires.</li><li>La force brute a donc été testée du poste Windows vers la plateforme, et l’envoi des plans vers l’extérieur n’a pas été rejoué après les correctifs.</li><li>Le temps gagné en enquête grâce à l’assistant n’a pas été mesuré.</li></ul>
+</div>
+</section>
+<section><div class="wrap next"><a class="btn" href="../index.html#projets">Tous les projets</a><a class="btn solid" href="osint-maltego.html">Suivant : Cartographier un domaine avec Maltego</a></div></section>
+</main>
+<footer class="wrap foot"><span>© <span data-year>2026</span> Michel Ndjiki Adong</span><a href="https://github.com/mndjiki" rel="noopener">GitHub</a></footer>
+<script src="../assets/js/main.js?v=8"></script>
+</body>
+</html>

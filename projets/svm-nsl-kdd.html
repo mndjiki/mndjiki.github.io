@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trouver la frontière entre normal et suspect | Michel Ndjiki Adong</title>
+<meta name="description" content="Régression logistique, forêt et SVM comparés, puis optimisés.">
+<link rel="canonical" href="https://mndjiki.github.io/projets/svm-nsl-kdd.html">
+<link rel="alternate" hreflang="fr" href="https://mndjiki.github.io/projets/svm-nsl-kdd.html">
+<link rel="alternate" hreflang="en" href="https://mndjiki.github.io/en/projects/svm-nsl-kdd.html">
+<link rel="alternate" hreflang="x-default" href="https://mndjiki.github.io/projets/svm-nsl-kdd.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trouver la frontière entre normal et suspect | Michel Ndjiki Adong">
+<meta property="og:description" content="Régression logistique, forêt et SVM comparés, puis optimisés.">
+<meta property="og:image" content="https://mndjiki.github.io/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9e9ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0d">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar"><div class="wrap"><div class="bar-in glass">
+<a class="brand" href="../index.html" aria-label="Accueil, Michel Ndjiki Adong">MNA</a>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="../index.html#apport">Apport</a><a href="../index.html#recherche">Recherche</a><a href="../index.html#projets">Projets</a><a href="../index.html#competences">Compétences</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#infos">Infos</a><a href="../index.html#contact">Contact</a></nav>
+<div class="tools">
+<a class="tool" href="../en/projects/svm-nsl-kdd.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+<button class="tool theme-toggle" type="button" aria-label="Changer de thème"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+<button class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</div>
+</div></div></header>
+<main id="main">
+<div class="wrap p-hero"><p class="kind">Intelligence artificielle</p><h1>Trouver la frontière entre normal et suspect</h1><p class="lead">Régression logistique, forêt et SVM comparés, puis optimisés.</p>
+<dl class="facts glass"><div><dt>Cadre</dt><dd>Projet individuel, CYB6063, cybersécurité et IA</dd></div><div><dt>Période</dt><dd>Novembre 2026</dd></div><div><dt>Outils et notions</dt><dd>Python, SVM, GridSearch, NSL-KDD</dd></div></dl></div>
+<section id="question">
+<div class="wrap reveal">
+<h2>Quelle frontière sépare le normal du suspect ?</h2>
+<div class="prose block"><p>Chaque connexion réseau est décrite par 41 caractéristiques. Il faut décider : trafic normal ou attaque ? J’ai comparé une régression logistique, une forêt aléatoire et des machines à vecteurs de support à trois noyaux, puis optimisé le meilleur.</p></div>
+<div class="stats block"><div class="stat glass"><b>0,803</b><span>F1 du meilleur modèle</span></div><div class="stat glass"><b>71 %</b><span>des attaques détectées, contre 62 % pour le modèle de référence</span></div><div class="stat glass"><b>≈ 45 s</b><span>pour chaque recherche d’hyperparamètres</span></div></div>
+</div>
+</section>
+<section id="resultats">
+<div class="wrap reveal">
+<h2>Le noyau RBF, bien réglé, prend la tête</h2>
+<figure class="bars glass"><figcaption>F1 sur le jeu de test</figcaption><div class="b"><span>Régression logistique</span><i style="--w:74%"><u></u></i><em>0,742</em></div><div class="b"><span>Forêt aléatoire</span><i style="--w:75%"><u></u></i><em>0,746</em></div><div class="b"><span>SVM linéaire</span><i style="--w:76%"><u></u></i><em>0,755</em></div><div class="b"><span>SVM polynomial</span><i style="--w:74%"><u></u></i><em>0,737</em></div><div class="b"><span>SVM RBF</span><i style="--w:78%"><u></u></i><em>0,778</em></div><div class="b top"><span>SVM RBF optimisé</span><i style="--w:80%"><u></u></i><em>0,803</em></div></figure>
+<div class="table glass block" tabindex="0"><table><thead><tr><th scope="col">Modèle</th><th scope="col" class="n">Précision</th><th scope="col" class="n">Rappel</th><th scope="col" class="n">F1</th></tr></thead><tbody><tr><th scope="row">Régression logistique</th><td class="n">0,917</td><td class="n">0,623</td><td class="n">0,742</td></tr><tr><th scope="row">Forêt aléatoire</th><td class="n">0,967</td><td class="n">0,608</td><td class="n">0,746</td></tr><tr><th scope="row">SVM linéaire</th><td class="n">0,917</td><td class="n">0,642</td><td class="n">0,755</td></tr><tr><th scope="row">SVM polynomial</th><td class="n">0,920</td><td class="n">0,615</td><td class="n">0,737</td></tr><tr><th scope="row">SVM RBF</th><td class="n">0,923</td><td class="n">0,673</td><td class="n">0,778</td></tr><tr><th scope="row">SVM RBF optimisé</th><td class="n">0,926</td><td class="n">0,708</td><td class="n">0,803</td></tr></tbody></table></div>
+</div>
+</section>
+<section id="methode">
+<div class="wrap reveal">
+<h2>Trois corrections de méthode</h2>
+<p class="intro">Le code d’exemple du cours donnait un score flatteur d’environ 0,96. En le relisant, j’ai trouvé pourquoi.</p>
+<div class="grid block" style="--min:300px"><div class="card glass live"><h3>Aligner les colonnes</h3><p>Des services absents du test décalaient certaines variables. Elles sont remises exactement dans l’ordre de l’entraînement.</p></div><div class="card glass live"><h3>Normaliser sans tricher</h3><p>L’échelle est calculée sur l’entraînement seulement, puis appliquée au test.</p></div><div class="card glass live"><h3>Tester sur l’inconnu</h3><p>Réentraîner sur le test efface les attaques nouvelles. Ici, le modèle ne les voit qu’au moment d’être jugé.</p></div></div>
+<div class="note glass"><h3>Limite</h3><p>Les SVM ont été entraînés sur un échantillon de 20 000 connexions, pour garder des temps de calcul raisonnables. Même optimisé, le modèle laisse passer près de trois attaques sur dix.</p></div>
+</div>
+</section>
+<section><div class="wrap next"><a class="btn" href="../index.html#projets">Tous les projets</a><a class="btn solid" href="pretraitement-ddos.html">Suivant : Nettoyer 70 millions de flux DDoS</a></div></section>
+</main>
+<footer class="wrap foot"><span>© <span data-year>2026</span> Michel Ndjiki Adong</span><a href="https://github.com/mndjiki" rel="noopener">GitHub</a></footer>
+<script src="../assets/js/main.js?v=8"></script>
+</body>
+</html>
